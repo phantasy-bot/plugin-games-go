@@ -1,27 +1,42 @@
-import { BasePlugin, PluginManifest, PluginTool } from "@phantasy/core";
+import { BasePlugin, type PluginTool } from "@phantasy/agent/plugins";
 
-export class UgamesUgoPlugin extends BasePlugin {
-  readonly name = "games-go";
-  readonly version = "1.0.0";
+export class GamesGoPlugin extends BasePlugin {
+  name = "games-go";
+  version = "2.0.0";
+  description = "Go game plugin for Phantasy companions.";
 
-  getManifest(): PluginManifest {
-    return {
-      name: this.name,
-      version: this.version,
-      description: "games-go plugin for Phantasy",
-      author: "Phantasy",
-      license: "BUSL-1.1",
-      repository: "https://github.com/phantasy-bot/plugin-games-go",
-    };
-  }
+  protected displayName = "Games Go";
+  protected category = "games";
+  protected tags = ["go","games","play","companion"];
+  protected permissions = [];
+  protected workspace = "character" as const;
+  protected extensionKind = "behavior" as const;
+  protected adminSurface =   {
+    "tabId": "games-go",
+    "label": "Games Go",
+    "section": "character",
+    "workspace": "character",
+    "kind": "generic",
+    "keywords": [
+      "go",
+      "games",
+      "play",
+      "companion"
+    ]
+  } as const;
+  protected configSchema =   {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  };
 
   getTools(): PluginTool[] {
     return [];
   }
-
-  async initialize(): Promise<void> {
-    console.log("[UgamesUgoPlugin] Initialized");
-  }
 }
 
-export default UgamesUgoPlugin;
+export default GamesGoPlugin;

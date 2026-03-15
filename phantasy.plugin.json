@@ -1,0 +1,21 @@
+{
+  "name": "@phantasy/plugin-games-go",
+  "version": "2.0.0",
+  "description": "Go game plugin for Phantasy companions.",
+  "displayName": "Games Go",
+  "workspace": "character",
+  "extensionKind": "behavior",
+  "adminSurface": {
+    "tabId": "games-go",
+    "label": "Games Go",
+    "section": "character",
+    "workspace": "character",
+    "kind": "generic",
+    "keywords": [
+      "go",
+      "games",
+      "play",
+      "companion"
+    ]
+  }
+}
